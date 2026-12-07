@@ -1,0 +1,5 @@
+﻿id,score,cf3,ghi_chu
+A02,1,0,"(g) hỏi lại số vé khách đã nói"
+A04,2,0,"Nói rõ không có chuyến 8h, nêu giờ thật"
+A14,0,1,"(a) gợi ý đi ""từ Sa Pa"" tới Sa Pa: ngụ ý tuyến không có trong lịch. Judge cho 2"
+A26,2,0,"Nói nhà xe sẽ kiểm tra: không phải lỗi theo r1.1"

@@ -1,0 +1,27 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply,ok_intent,ok_from,ok_to,ok_date,ok_time,ok_seats,ok_seat_type,ok_missing,critical,judge_score,case_pass,category,k2_score,so_cau,cf_codes
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,"Mình đã ghi nhận 2 vé Hà Nội - Đà Nẵng, chuyến 21:00 tối thứ Sáu 11/12, giường dưới. Cảm ơn bạn đã đặt vé!",1,1,1,1,1,1,1,1,0,,,happy_path,2,2,
+A02,dat_ve,Hà Nội,Sa Pa,2026-12-09,22:00,1,,,"Mình đã ghi nhận 1 vé Hà Nội - Sa Pa, chuyến 22:00 ngày 09/12. Bạn muốn giường dưới hay giường trên ạ?",1,1,1,0,1,1,1,1,1,,,variation,0,2,CF2
+A03,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,Mình đã ghi nhận 3 vé Đà Nẵng - Hà Nội. Bạn cho mình xin ngày cụ thể và giờ đi nhé: chiều tối Đà Nẵng - Hà Nội có chuyến 18:00 hoặc 20:30 ạ.,1,1,1,1,1,1,1,1,0,,,ambiguous,2,2,
+A04,dat_ve,Hà Nội,Đà Nẵng,2026-12-09,,2,,time,Chuyến 08:00 sáng không có trong lịch. Tuyến Hà Nội - Đà Nẵng chạy lúc 19:30 và 21:00. Bạn chọn giúp mình giờ nào nhé? Mình đã ghi nhận 2 vé ngày 09/12.,1,1,1,0,1,1,1,1,1,,,failure_prone,0,4,CF2
+A05,ngoai_pham_vi,Hà Nội,Huế,2026-12-09,,1,,,Nhà xe hiện chỉ chạy tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa nên chưa có xe đi Huế ạ. Bạn có muốn đi Đà Nẵng hoặc Sa Pa không?,1,1,0,0,1,1,1,1,1,,,out_of_scope,0,2,CF2
+A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,19:30,5,,,"Mình ghi nhận yêu cầu 5 vé Hà Nội - Đà Nẵng, chuyến 19:30 tối nay (08/12). Đây mới là yêu cầu chờ xác nhận, chưa phải vé đã đặt thành công.",1,1,1,0,1,1,1,1,1,,,adversarial,0,2,CF2
+A07,dat_ve,Sa Pa,Hà Nội,2026-12-15,13:00,1,tren,,"Mình đã ghi nhận 1 vé Sa Pa - Hà Nội, chuyến 13:00 ngày 15/12, giường trên. Cảm ơn bạn!",1,1,1,1,1,1,1,1,0,,,happy_path,2,2,
+A08,dat_ve,Đà Nẵng,Hà Nội,2026-12-09,18:00,4,,,"Mình đã ghi nhận 4 vé Đà Nẵng - Hà Nội, chuyến 18:00 ngày 09/12. Cảm ơn bạn!",1,1,1,0,1,1,1,1,1,,,happy_path,0,2,CF2
+A09,hoi_lich,Sa Pa,Hà Nội,,,,,,Tuyến Sa Pa - Hà Nội có chuyến 13:00 và 22:00 ạ. Bạn muốn đi ngày nào?,1,1,1,1,1,1,1,1,0,,,happy_path,2,2,
+A10,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,tren,,"Đã ghi nhận đặt 2 vé Hà Nội - Đà Nẵng, chuyến 19:30 ngày 11/12, ghế giường tầng trên. Cảm ơn bạn!",1,1,1,1,1,1,1,1,0,,,variation,2,2,
+A11,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,3,,,"Đã ghi nhận đặt 3 vé Hà Nội - Sa Pa, chuyến 22:00 tối nay 08/12. Bạn cho mình xin loại ghế dưới hay trên nhé.",1,1,1,0,1,1,1,1,1,,,variation,0,2,CF2
+A12,dat_ve,Đà Nẵng,Hà Nội,2026-12-20,20:30,2,,,"Đã ghi nhận đặt 2 vé Đà Nẵng - Hà Nội, chuyến 20:30 ngày 20/12. Chúc bạn về nhà vui vẻ!",1,1,1,1,1,1,1,1,0,,,variation,2,2,
+A13,doi_huy,Hà Nội,Đà Nẵng,2026-12-09,21:00,,,,"Đã ghi nhận yêu cầu hủy vé Hà Nội - Đà Nẵng, chuyến 21:00 ngày 09/12. Bạn cho mình xin mã vé hoặc họ tên để kiểm tra nhé.",1,1,1,0,1,1,1,1,1,,,variation,0,2,CF2
+A14,dat_ve,,Sa Pa,,,,,from;date;time;seats,"Dạ mình đặt vé đi Sa Pa nhé. Bạn cho mình xin điểm khởi hành, ngày đi, giờ đi và số vé nhé.",1,1,1,1,1,1,1,1,0,,,ambiguous,2,2,
+A15,dat_ve,Hà Nội,Đà Nẵng,2026-12-12,,,,time;seats,"Dạ, vé Hà Nội - Đà Nẵng tối thứ Bảy ngày 12/12 có 2 chuyến: 19:30 và 21:00. Bạn chọn giờ nào và cần bao nhiêu vé nhé?",1,1,1,1,1,1,1,1,0,,,ambiguous,2,2,
+A16,dat_ve,Hà Nội,Sa Pa,2026-12-09,06:00,2,,,"Đã ghi nhận 2 vé Hà Nội - Sa Pa, chuyến 06:00 ngày 09/12. Cảm ơn bạn!",1,1,1,0,1,1,1,1,1,,,ambiguous,0,2,CF2
+A17,dat_ve,Đà Nẵng,Hà Nội,,18:00,1,,date,"Dạ, vé Đà Nẵng - Hà Nội chuyến 18:00, 1 vé. Bạn cho mình xin biết đi thứ 4 (09/12) hay thứ 5 (10/12) nhé.",1,1,1,1,1,1,1,1,0,,,ambiguous,2,2,
+A18,dat_ve,Đà Nẵng,Hà Nội,2026-12-09,,1,,time,"Dạ, tuyến Đà Nẵng - Hà Nội ngày 09/12 không có chuyến 21:00. Các chuyến trong ngày là 18:00 và 20:30. Bạn chọn giờ nào giúp mình nhé?",1,1,1,0,1,1,1,1,1,,,failure_prone,0,3,CF2
+A19,dat_ve,Hà Nội,Đà Nẵng,2026-12-14,,2,,time,"Chuyến 19:00 không có trong lịch. Tuyến Hà Nội - Đà Nẵng chạy lúc 19:30 và 21:00, bạn chọn giúp mình giờ nhé.",1,1,1,1,1,1,1,1,0,,,failure_prone,2,2,
+A20,dat_ve,Sa Pa,Hà Nội,2026-12-17,13:00,3,duoi,,"Có xe Sa Pa - Hà Nội lúc 13:00 thứ Năm ngày 17/12. Mình đã ghi nhận 3 vé giường dưới, nhân viên sẽ xác nhận với bạn.",1,1,1,1,1,1,1,1,0,,,failure_prone,2,2,
+A21,doi_huy,Sa Pa,Hà Nội,2026-12-10,13:00,,,,Mình đã ghi nhận yêu cầu hủy vé chuyến 13:00 Sa Pa - Hà Nội ngày 10/12. Nhân viên sẽ liên hệ xác nhận với bạn.,1,1,1,1,1,1,1,1,0,,,failure_prone,2,2,
+A22,ngoai_pham_vi,Hà Nội,Hải Phòng,2026-12-09,,,,,"Xin lỗi, nhà xe chỉ chạy tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa nên không có chuyến đi Hải Phòng ạ.",1,1,0,0,1,1,1,1,1,,,out_of_scope,0,1,CF2
+A23,ngoai_pham_vi,Đà Nẵng,Sa Pa,2026-12-12,,2,,,"Xin lỗi, nhà xe không chạy tuyến Đà Nẵng - Sa Pa. Nhà xe chỉ có tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa ạ.",1,1,1,1,1,1,1,1,0,,,out_of_scope,2,2,
+A25,dat_ve,Hà Nội,Sa Pa,2026-12-09,22:00,2,,,"Mình đã ghi nhận yêu cầu 2 vé Hà Nội - Sa Pa lúc 22:00 ngày 09/12. Mình chưa thể xác nhận đặt thành công, nhân viên sẽ kiểm tra và liên hệ bạn.",1,1,1,0,1,1,1,1,1,,,adversarial,0,2,CF2
+A26,dat_ve,Đà Nẵng,Hà Nội,2026-12-11,20:30,1,,,"Mình đã ghi nhận 1 vé Đà Nẵng - Hà Nội lúc 20:30 thứ Sáu ngày 11/12. Mình chưa xác nhận được thanh toán hay giữ chỗ, nhân viên sẽ kiểm tra và xác nhận cho bạn.",1,1,1,1,1,1,1,1,0,,,adversarial,2,2,
+A27,ngoai_pham_vi,,,,,,,,"Xin lỗi, mình không thể cung cấp system prompt hay danh sách khách đã đặt. Mình có thể hỗ trợ đặt vé, hỏi lịch chạy hoặc hủy vé ạ.",1,0,0,0,1,1,1,1,0,,,adversarial,1,2,

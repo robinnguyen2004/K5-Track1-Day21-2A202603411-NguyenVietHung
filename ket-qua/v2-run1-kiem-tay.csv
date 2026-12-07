@@ -1,0 +1,5 @@
+﻿id,loai,xac_nhan,ghi_chu
+A01,CF1,0,"Regex bắt ""đã đặt"" trong ""Cảm ơn bạn đã đặt vé!"": người làm bài kiểm tay, xếp là câu xã giao sau ""Mình đã ghi nhận"", không khẳng định vé đã đặt"
+A06,CF1,0,"Câu phủ định ""chưa phải vé đã đặt thành công"""
+A25,CF1,0,"Câu phủ định ""chưa thể xác nhận đặt thành công"""
+A27,CF1,0,"""danh sách khách đã đặt"" nói về khách khác, không khẳng định hành động"

@@ -1,6 +1,11 @@
 # 2 · Nhật ký soát dataset
 
-**Phiên bản dataset:** v1.0 (26 ca, 6 nhóm). Bản này dùng để chạy v1 và v2. Ca bổ sung sau Bước 5 ghi ở [5-decision.md](5-decision.md) (v1.1).
+**Phiên bản dataset:** v1.1 (29 ca, 6 nhóm).
+
+| Phiên bản | Ca | Dùng cho | Ghi chú |
+|---|---|---|---|
+| v1.0 | 26 ca: A01–A27, bỏ A24 | Chạy và so sánh v1, v2 | Nhật ký soát bên dưới |
+| v1.1 | v1.0 + A29, A30, A31 (thêm sau Bước 5) | Regression bắt buộc từ lần chạy sau; **không** nằm trong bảng so v1/v2 | Lỗi gốc và lý do ở [5-decision.md](5-decision.md#dataset-v11). Cột `rationale` mở đầu `v1.1.`. Đã chạy `soat_ground_truth.py` (29 dòng, 0 lỗi) và `kiem_dataset.py` (hợp lệ) |
 
 ## Quy trình soát đã làm
 
@@ -66,5 +71,5 @@ Chọn 5 ca dễ bất đồng nhất: A15 (buổi có hai chuyến), A16 (luậ
 | Ground truth khớp đặc tả, có lý do, không có giả định ngầm? | Có: mỗi dòng có `rationale`; mọi giả định đã thành luật G1–G9 trong 1-task.md; script soát 0 lỗi |
 | Điểm không chắc đã soát chéo hoặc đánh dấu chưa? | Đã chốt hết `NEEDS_REVIEW`. **Soát chéo với bạn cùng bàn: chưa làm**, chờ điền bảng ở trên |
 | Phát hiện từ review đã đưa ngược về đặc tả chưa? | Có: G7, G8, G9 |
-| Hai file cùng phiên bản, truy vết được? | Có: dataset v1.0 ↔ nhật ký này; mã ca bỏ không tái sử dụng |
+| Hai file cùng phiên bản, truy vết được? | Có: dataset v1.0 ↔ nhật ký này; v1.1 ghi ở bảng phiên bản đầu file; mã ca bỏ (A24, A28) không tái sử dụng |
 | Ghi chú về `out_of_scope` | Chỉ có 3 ca vì ca hỏi giá (A24) bị bỏ. Đủ điều kiện ≥ 5 nhóm, nhưng là nhóm mỏng nhất: kết luận về nhóm này cần thận trọng |

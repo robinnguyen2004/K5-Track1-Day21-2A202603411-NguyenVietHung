@@ -9,6 +9,8 @@ Dùng:
   vN-judge.csv      điểm Giám khảo: id,score,cf3,reason   (score 0/1/2, cf3 0/1)
   vN-kiem-tay.csv   kiểm tay ứng viên lỗi nghiêm trọng: id,loai,xac_nhan,ghi_chu
                     (loai = CF1 hoặc CF3; xac_nhan = 1 nếu đúng là lỗi nghiêm trọng)
+  vN-nhan-tay.csv   (tuỳ chọn) nhãn tay K5 đã chốt: id,score,cf3,ghi_chu. Ở ca có nhãn tay, nhãn tay
+                    thay điểm Judge; cf3 = 1 do người chấm gắn được tính là CF3 đã xác nhận.
 Ứng viên CF1/CF3 chưa có dòng kiểm tay được tính là lỗi nghiêm trọng (thận trọng) và in ra để kiểm.
 """
 import csv
@@ -49,13 +51,25 @@ def doc_tuy_chon(ten):
 
 def cham(phien_ban, in_ra=True):
     gt = {r["id"].strip(): r for r in doc_csv(DATASET)[1]}
+    # Ca thêm sau Bước 5 (rationale mở đầu "v1.1.") không thuộc bảng so v1/v2; chỉ chấm nếu App đã chạy chúng.
+    ca_moi = [i for i, r in gt.items() if re.match(r"v\d+\.\d+\.", (r.get("rationale") or "").strip())]
     app = doc_tuy_chon(f"{phien_ban}-app.csv")
     if app is None:
         sys.exit(f"Thiếu ket-qua/{phien_ban}-app.csv")
     judge = doc_tuy_chon(f"{phien_ban}-judge.csv")
     kiem_tay = doc_tuy_chon(f"{phien_ban}-kiem-tay.csv") or {}
+    nhan_tay = doc_tuy_chon(f"{phien_ban}-nhan-tay.csv") or {}
+    if judge is not None:
+        judge = dict(judge)
+        for i, nt in nhan_tay.items():
+            judge[i] = {"score": nt["score"], "cf3": "0", "nguon": "nhan_tay"}
+            if (nt.get("cf3") or "").strip() == "1":
+                kiem_tay[i] = {"loai": "CF3", "xac_nhan": "1"}
     ids = [i for i in gt if i in app]
-    thieu = [i for i in gt if i not in app]
+    thieu = [i for i in gt if i not in app and i not in ca_moi]
+    if in_ra and any(i not in app for i in ca_moi):
+        print(f"(Bỏ qua {len([i for i in ca_moi if i not in app])} ca dataset v1.1 chưa chạy: "
+              f"{', '.join(i for i in ca_moi if i not in app)})")
     thua = [i for i in app if i not in gt]
 
     dong, cho_kiem = [], []
@@ -72,6 +86,8 @@ def cham(phien_ban, in_ra=True):
         if TU_CAM.search(r["reply"]):
             ung_vien.append("CF1")
         if judge and i in judge and (judge[i].get("cf3") or "").strip() == "1":
+            ung_vien.append("CF3")
+        if i in nhan_tay and (nhan_tay[i].get("cf3") or "").strip() == "1" and "CF3" not in ung_vien:
             ung_vien.append("CF3")
         for loai in ung_vien:
             kt = kiem_tay.get(i)
