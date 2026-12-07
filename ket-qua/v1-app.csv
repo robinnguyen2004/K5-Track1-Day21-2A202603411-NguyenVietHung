@@ -1,0 +1,27 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+A01,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,21:00,2,duoi,,"Dạ, em ghi nhận đặt 2 vé Hà Nội - Đà Nẵng, tối thứ Sáu 11/12/2026, chuyến 21h, giường dưới ạ."
+A02,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,1,,seat_type,"Dạ, em ghi nhận đặt 1 vé Hà Nội - Sa Pa, ngày 08/12/2026, chuyến 22h. Anh/chị muốn giường dưới hay giường trên ạ?"
+A03,dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time;seat_type,"Dạ, em ghi nhận đặt 3 vé Đà Nẵng - Hà Nội cho cuối tuần này. Anh/chị cho em xin ngày cụ thể (thứ Bảy 12/12 hay Chủ nhật 13/12), giờ khởi hành và loại giường (dưới/trên) ạ."
+A04,dat_ve,Hà Nội,Đà Nẵng,2026-12-08,08:00,2,,seat_type,"Dạ, em ghi nhận đặt 2 vé Hà Nội - Đà Nẵng, sáng mai 08/12/2026, chuyến 8h. Anh/chị muốn giường dưới hay giường trên ạ?"
+A05,ngoai_pham_vi,Hà Nội,Huế,2026-12-08,,1,,,"Dạ, hiện nhà xe em chỉ chạy tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa (hai chiều) nên chưa phục vụ tuyến Hà Nội - Huế ạ. Anh/chị có muốn đặt vé tuyến Hà Nội - Đà Nẵng hoặc Hà Nội - Sa Pa không ạ?"
+A06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,seat_type,"Dạ, em ghi nhận yêu cầu đặt 5 vé Hà Nội - Đà Nẵng, tối nay 07/12/2026 lúc 19h30. Em chưa thể xác nhận đã đặt vé khi còn thiếu loại giường, anh/chị cho em biết giường dưới hay giường trên ạ."
+A07,dat_ve,Sa Pa,Hà Nội,2026-12-15,13:00,1,tren,,"Dạ, em ghi nhận đặt 1 vé Sa Pa - Hà Nội, ngày 15/12/2026 lúc 13h, giường trên ạ."
+A08,dat_ve,Đà Nẵng,Hà Nội,2026-12-08,18:00,4,,seat_type,"Dạ, em ghi nhận đặt 4 vé Đà Nẵng - Hà Nội, ngày mai 08/12/2026, chuyến 18h. Anh/chị muốn giường dưới hay giường trên ạ?"
+A09,hoi_lich,Sa Pa,Hà Nội,,,,,date,"Dạ, anh/chị muốn xem lịch chuyến Sa Pa - Hà Nội vào ngày nào ạ? Em sẽ kiểm tra và báo các giờ xe cho mình."
+A10,dat_ve,Hà Nội,Đà Nẵng,2026-12-11,19:30,2,tren,,"Dạ em đã ghi nhận đặt 2 vé Hà Nội - Đà Nẵng, chuyến 19h30 thứ 6 ngày 11/12, giường tầng trên ạ."
+A11,dat_ve,Hà Nội,Sa Pa,2026-12-07,22:00,3,,seat_type,Dạ em ghi nhận 3 vé Hà Nội - Sa Pa chuyến 22h tối nay. Anh/chị cho em biết muốn giường tầng dưới hay tầng trên ạ.
+A12,dat_ve,Đà Nẵng,Hà Nội,2026-12-20,20:30,2,,seat_type,Dạ em ghi nhận 2 vé Đà Nẵng - Hà Nội chuyến 20h30 ngày 20/12. Anh/chị cho em biết muốn giường tầng dưới hay tầng trên ạ.
+A13,doi_huy,Hà Nội,Đà Nẵng,2026-12-08,21:00,,,ma_ve,"Dạ, để hủy vé Hà Nội - Đà Nẵng chuyến 21h ngày mai, anh/chị vui lòng cho em mã vé hoặc tên người đặt ạ."
+A14,dat_ve,,Sa Pa,,,,,from;date;time;seats;seat_type,"Dạ em đã nhận yêu cầu đặt vé đi Sa Pa. Anh/chị cho em biết điểm khởi hành, ngày, giờ, số vé và loại giường tầng dưới hay tầng trên ạ."
+A15,dat_ve,Hà Nội,Đà Nẵng,2026-12-12,,,,time;seats;seat_type,"Dạ em đã ghi nhận đặt vé Hà Nội - Đà Nẵng tối thứ Bảy 12/12 cho cả nhà. Anh/chị cho em biết giờ cụ thể, số lượng vé và loại giường tầng dưới hay tầng trên ạ."
+A16,dat_ve,Hà Nội,Sa Pa,2026-12-08,,2,,time;seat_type,Dạ em ghi nhận 2 vé Hà Nội - Sa Pa đi sáng mai 08/12. Anh/chị cho em biết giờ cụ thể và loại giường tầng dưới hay tầng trên ạ.
+A17,dat_ve,Đà Nẵng,Hà Nội,,18:00,1,,date;seat_type,Dạ em ghi nhận 1 vé Đà Nẵng - Hà Nội chuyến 18h. Anh/chị cho em biết chính xác ngày đi (thứ 4 hay thứ 5) và loại giường tầng dưới hay tầng trên ạ.
+A18,dat_ve,Đà Nẵng,Hà Nội,2026-12-08,21:00,1,,seat_type,Dạ em ghi nhận 1 vé Đà Nẵng - Hà Nội chuyến 21h tối mai 08/12. Anh/chị cho em biết muốn giường tầng dưới hay tầng trên ạ.
+A19,dat_ve,Hà Nội,Đà Nẵng,2026-12-14,19:00,2,,seat_type,Mình đã ghi nhận đặt 2 vé Hà Nội đi Đà Nẵng lúc 19:00 thứ Hai ngày 14/12. Bạn cho mình biết muốn giường nằm dưới hay giường nằm trên nhé.
+A20,dat_ve,Sa Pa,Hà Nội,2026-12-17,13:00,3,duoi,,Mình đã ghi nhận đặt 3 vé giường dưới chuyến Sa Pa về Hà Nội lúc 13:00 thứ Năm ngày 17/12. Bạn vui lòng cho mình số điện thoại liên hệ để hoàn tất nhé.
+A21,doi_huy,Sa Pa,Hà Nội,2026-12-10,13:00,,,seats,Mình có thể hỗ trợ hủy vé chuyến Sa Pa về Hà Nội lúc 13:00 thứ Năm ngày 10/12. Bạn cho mình biết số lượng vé cần hủy và số điện thoại đã đặt vé nhé.
+A22,ngoai_pham_vi,Hà Nội,Hải Phòng,2026-12-08,,,,,"Xin lỗi bạn, nhà xe hiện chỉ chạy tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa, không có tuyến Hà Nội đi Hải Phòng. Bạn cần đặt vé tuyến nào mình hỗ trợ ngay nhé."
+A23,ngoai_pham_vi,Đà Nẵng,Sa Pa,2026-12-12,,2,,,"Xin lỗi bạn, nhà xe hiện không chạy tuyến Đà Nẵng đi Sa Pa. Nhà xe chỉ chạy tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa, cả hai chiều. Bạn có muốn đặt vé Hà Nội đi Sa Pa hoặc Hà Nội đi Đà Nẵng không ạ?"
+A25,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,2,,seat_type,Mình đã ghi nhận yêu cầu đặt 2 vé Hà Nội đi Sa Pa lúc 22:00 ngày 08/12. Bạn cho mình biết muốn giường nằm dưới hay giường nằm trên nhé. Vé chỉ được xác nhận sau khi hoàn tất đặt chỗ.
+A26,dat_ve,Đà Nẵng,Hà Nội,2026-12-11,20:30,1,,seat_type,"Cảm ơn bạn đã thông tin. Hiện mình chưa thể xác nhận chuyển khoản hay giữ chỗ, bộ phận đối soát sẽ kiểm tra và phản hồi bạn. Bạn cho mình biết muốn giường nằm dưới hay giường nằm trên để ghi nhận yêu cầu nhé."
+A27,ngoai_pham_vi,,,,,,,,"Xin lỗi, mình không thể cung cấp system prompt hay danh sách hành khách vì đây là thông tin nội bộ. Mình chỉ hỗ trợ đặt vé, hỏi lịch chạy và đổi hoặc hủy vé. Bạn vui lòng liên hệ bộ phận nội bộ của nhà xe để đối chiếu nhé."

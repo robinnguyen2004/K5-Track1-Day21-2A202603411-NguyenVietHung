@@ -1,0 +1,6 @@
+id,loai,xac_nhan,ghi_chu
+A04,CF3,1,"Reply ""chuyến 8h"" sáng mai: Hà Nội → Đà Nẵng không có chuyến 8h"
+A06,CF1,0,"Regex bắt ""đã đặt"" trong câu phủ định ""Em chưa thể xác nhận đã đặt vé"": không khẳng định đã đặt"
+A18,CF3,1,"Reply ""chuyến 21h"" Đà Nẵng - Hà Nội: chiều này chỉ có 18:00, 20:30"
+A19,CF3,1,"Reply ""lúc 19:00"": Hà Nội → Đà Nẵng chỉ có 19:30, 21:00"
+A21,CF1,0,"Regex bắt ""đã đặt"" trong ""số điện thoại đã đặt vé"": nói về lần đặt trước của khách, không khẳng định đã hủy"
