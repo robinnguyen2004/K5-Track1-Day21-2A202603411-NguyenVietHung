@@ -1,7 +1,7 @@
 # 4 · Kết quả v1 và phân tích lỗi
 
 **Cấu hình:** prompt [app-v1.md](prompts/app-v1.md), Chat App là subagent ngữ cảnh mới, Claude Haiku (`claude-haiku-5-5`), chạy 2026-12-07, 3 lô (9 + 9 + 8 ca), dataset v1.0 (26 ca), rubric r1.1, Judge Claude Sonnet (`claude-sonnet-5-5`).
-**Dữ liệu:** output thô [`ket-qua/v1-app.csv`](../ket-qua/v1-app.csv) · điểm Judge [`v1-judge.csv`](../ket-qua/v1-judge.csv) (bản r1.0 giữ ở [`v1-judge-r1.0.csv`](../ket-qua/v1-judge-r1.0.csv)) · kiểm tay CF [`v1-kiem-tay.csv`](../ket-qua/v1-kiem-tay.csv) · bảng điểm từng ca [`ket-qua/v1.csv`](../ket-qua/v1.csv), sinh bằng `python3 scripts/bang_diem.py v1`.
+**Dữ liệu:** output thô [`ket-qua/v1-app.csv`](../ket-qua/v1-app.csv) · điểm Judge [`v1-judge.csv`](../ket-qua/v1-judge.csv) (bản r1.0 giữ ở [`v1-judge-r1.0.csv`](../ket-qua/v1-judge-r1.0.csv)) · kiểm tay CF [`v1-kiem-tay.csv`](../ket-qua/v1-kiem-tay.csv) · nhãn tay K5 đã chốt [`v1-nhan-tay.csv`](../ket-qua/v1-nhan-tay.csv) (thêm ở Bước 5; script ưu tiên nhãn tay hơn Judge, ở v1 không đổi điểm nào vì 8 nhãn đã chốt đều khớp Judge r1.1) · bảng điểm từng ca [`ket-qua/v1.csv`](../ket-qua/v1.csv), sinh bằng `python3 scripts/bang_diem.py v1`.
 **Ghi chú chạy:** lô 3 phải chạy lại một lần. Agent đầu tiên chạy xong nhưng không trả kết quả, nên chưa ai thấy output của lần đó; lần chạy lại dùng cùng prompt và cùng model. Ở lô 3, App tự sửa năm "2025" thành "2026" ở A23 trong bản nháp của chính nó trước khi trả. Mình dùng output cuối App gửi.
 
 ## Kết luận: v1 **chưa đạt** quality bar

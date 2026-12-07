@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Nguyễn Việt Hùng
+- Mã học viên: 2A202603411
+- Bài đã chọn: **A** · Trợ lý đặt vé Nhà xe Đồng Hành
+- Công cụ và model dùng cho Chat App v1 và v2: **Claude Haiku** (`claude-haiku-5-5`), cùng model cho cả hai bản, chạy qua subagent Claude Code, ngữ cảnh mới cho mỗi lô, không thấy ground truth. v1 chạy 2026-12-07, v2 chạy 2026-12-08 (có ghim ngày "hôm nay" = 2026-12-07, xem [app-v2.md](ngay-21/prompts/app-v2.md)). Giám khảo: Claude Sonnet (`claude-sonnet-5-5`). Trợ lý: Claude Code, Claude Opus 5.5 ([AI log](ngay-21/AI_SUPPORT_LOG.md)).
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: **5/26 ca đạt (19%), 5 lỗi nghiêm trọng**. Ba ca ghi nhận chuyến không có trong lịch (A04, A18, A19), hai ca điền điểm đến không phục vụ (A05, A22); trường `missing` chỉ đúng 8/26 ([4-analysis.md](ngay-21/4-analysis.md)).
+- Kết quả v2: **21/26 ca đạt (81%), 3 lỗi nghiêm trọng** (A05, A22 còn nguyên; A14 mới: gợi ý tuyến Sa Pa → Sa Pa). Hết bịa giờ, `time` 26/26, `missing` 25/26, 0 ca đang đạt bị trượt.
+- Quyết định: **Iterate**. Theo luật đã commit trước khi chạy v1, v2 tốt lên rõ (ca đạt +16, lỗi nghiêm trọng giảm) nên không Revert. Nhưng v2 chưa qua 3/4 ngưỡng (còn 3 lỗi nghiêm trọng, cần 0; ca đạt 81%, cần ≥ 85%; trường `to` 88%, cần ≥ 90%) nên chưa được Ship. Vòng sau sửa N3 (điểm đến không phục vụ) và kiểm thêm 3 ca dataset v1.1 ([5-decision.md](ngay-21/5-decision.md)).
