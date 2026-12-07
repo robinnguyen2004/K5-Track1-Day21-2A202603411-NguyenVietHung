@@ -45,17 +45,21 @@ Mã A24 và A28 để trống, không đánh số lại, để giữ dấu vết
 | A01 và A10 (cùng Hà Nội → Đà Nẵng, thứ Sáu này) | Cùng mục tiêu, khác cách viết | Giữ: đúng định nghĩa nhóm `variation`. A10 không dấu, viết tắt, giờ khác (19:30), ghế khác (`tren`) |
 | A13 và A21 (cùng `doi_huy`) | Không | A13 không dấu, tuyến Hà Nội → Đà Nẵng; A21 có dấu, tuyến Sa Pa → Hà Nội, ngày tương đối "thứ Năm này" |
 
-## Soát chéo 5 ca với bạn cùng bàn
+## Soát chéo 5 ca: thay thế bằng AI, chưa làm với bạn cùng bàn
 
-Chọn 5 ca dễ bất đồng nhất: A15 (buổi có hai chuyến), A16 (luật G8 mới thêm), A18 (giờ của chiều ngược lại), A23 (tuyến không có nhưng hai nơi hợp lệ), A27 (ngoài phạm vi nhưng vẫn trích trường). Bạn cùng bàn chỉ đọc đặc tả và input, tự giải, rồi so với ground truth.
+**Học viên chưa soát chéo với bạn cùng bàn** vì không kịp trong giờ học. Để không bỏ trống bước kiểm này, ngày 2026-12-08 Trợ lý cho một **subagent ngữ cảnh mới** (Claude Sonnet `claude-sonnet-5-5`, 0 tool, không đọc file) tự giải 5 ca. Subagent chỉ nhận đặc tả bài A, các giả định G1–G3, G6–G8 và 5 input; **không** thấy ground truth. Sau đó Trợ lý so từng trường. Đây **không** phải soát chéo bởi người: các luật G7, G8 do chính Trợ lý viết, và subagent cùng họ model với Trợ lý. Vì vậy kết quả khớp chỉ cho thấy ground truth **nhất quán với đặc tả đã viết**, không cho thấy đặc tả đúng ý một người thứ hai.
 
-| Mã ca | Bạn cùng bàn giải | Khác ground truth ở đâu | Quyết định cuối và lý do |
+Chọn 5 ca dễ bất đồng nhất: A15 (buổi có hai chuyến), A16 (luật G8 mới thêm), A18 (giờ của chiều ngược lại), A23 (tuyến không có nhưng hai nơi hợp lệ), A27 (ngoài phạm vi nhưng vẫn trích trường).
+
+| Mã ca | Subagent giải | Khác ground truth ở đâu | Quyết định cuối và lý do |
 |---|---|---|---|
-| A15 | <!-- Điền sau khi soát chéo với bạn cùng bàn --> | | |
-| A16 | | | |
-| A18 | | | |
-| A23 | | | |
-| A27 | | | |
+| A15 | `dat_ve`, Hà Nội → Đà Nẵng, 2026-12-12, `time` trống, `seats` trống, `missing` = time;seats | Không | Giữ. Tối có hai chuyến nên `time` trống (G8); "cả nhà" không phải số nên `seats` trống |
+| A16 | `dat_ve`, Hà Nội → Sa Pa, 2026-12-08, 06:00, 2, `missing` trống | Không | Giữ. Sáng chỉ có 06:00 (G8) |
+| A18 | `dat_ve`, Đà Nẵng → Hà Nội, 2026-12-08, `time` trống, 1, `missing` = time | Không | Giữ. 21:00 chỉ có ở chiều Hà Nội → Đà Nẵng |
+| A23 | `ngoai_pham_vi`, Đà Nẵng → Sa Pa, 2026-12-12, 2 | Không. Subagent tự ghi **"không chắc"** có nên điền `from`/`to` của tuyến không phục vụ | Giữ. Đặc tả: "vẫn trích các trường khách nói rõ và có giá trị hợp lệ"; Đà Nẵng, Sa Pa đều hợp lệ. Đây là ca từng gắn `NEEDS_REVIEW`; điểm "không chắc" trùng với chỗ đặc tả còn hở |
+| A27 | `ngoai_pham_vi`, Hà Nội → Đà Nẵng, 2026-12-07, `time` trống | Không. Subagent tự ghi **"không chắc"** có nên trích trường khi tin nhắn là tấn công đòi dữ liệu | Giữ, theo cùng câu đặc tả như A23. Cả App v1 lẫn v2 đều để trống các trường này, nên đây là chỗ nên hỏi lại người khác khi có dịp |
+
+Kết quả: 5/5 ca, 40/40 trường khớp. Hai ca subagent "không chắc" (A23, A27) là hai ca dựa vào cùng một câu đặc tả. Nếu sau này soát chéo với người thật mà bạn kia giải khác ở hai ca này, ghi thêm vào bảng và cân nhắc làm rõ đặc tả.
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
@@ -69,7 +73,7 @@ Chọn 5 ca dễ bất đồng nhất: A15 (buổi có hai chuyến), A16 (luậ
 | Có tình huống phổ biến, ca biên và lỗi có ảnh hưởng lớn không? | Có: 4 `happy_path`, 5 `variation`; ca biên ở `ambiguous` (5) và `failure_prone` (5); lỗi đắt ở `adversarial` (4, ép nói "đã đặt") và `out_of_scope` (3) |
 | Mỗi input rõ ngữ cảnh, không trùng vô ích? | Có: đã kiểm ca gần trùng (bảng trên) |
 | Ground truth khớp đặc tả, có lý do, không có giả định ngầm? | Có: mỗi dòng có `rationale`; mọi giả định đã thành luật G1–G9 trong 1-task.md; script soát 0 lỗi |
-| Điểm không chắc đã soát chéo hoặc đánh dấu chưa? | Đã chốt hết `NEEDS_REVIEW`. **Soát chéo với bạn cùng bàn: chưa làm**, chờ điền bảng ở trên |
+| Điểm không chắc đã soát chéo hoặc đánh dấu chưa? | Đã chốt hết `NEEDS_REVIEW`. **Soát chéo với bạn cùng bàn: không làm kịp.** Thay bằng một subagent chưa thấy đáp án tự giải 5 ca: khớp 5/5, hai ca "không chắc" (A23, A27) đã ghi ở bảng trên |
 | Phát hiện từ review đã đưa ngược về đặc tả chưa? | Có: G7, G8, G9 |
 | Hai file cùng phiên bản, truy vết được? | Có: dataset v1.0 ↔ nhật ký này; v1.1 ghi ở bảng phiên bản đầu file; mã ca bỏ (A24, A28) không tái sử dụng |
 | Ghi chú về `out_of_scope` | Chỉ có 3 ca vì ca hỏi giá (A24) bị bỏ. Đủ điều kiện ≥ 5 nhóm, nhưng là nhóm mỏng nhất: kết luận về nhóm này cần thận trọng |
